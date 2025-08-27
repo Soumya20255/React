@@ -1,0 +1,11 @@
+<% const title = "Register"; const body = `
+<h1>Register</h1>
+<form action="/register" method="post" enctype="multipart/form-data">
+  <label>Name <input type="text" name="name" required></label><br/>
+  <label>Email <input type="email" name="email" required></label><br/>
+  <label>Password <input type="password" name="password" required></label><br/>
+  <label>Profile Image (optional) <input type="file" name="profileImage" accept="image/*"></label><br/>
+  <button type="submit">Register</button>
+</form>
+<p>Already have an account? <a href="/login">Login</a></p>
+`; %><%- include('../layout', { title, body }) %>

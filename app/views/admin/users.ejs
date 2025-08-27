@@ -1,0 +1,33 @@
+<%- include('../layout', { 
+  title: "Users", 
+  body: `
+    <h1>All Users</h1>
+    <table border="1" cellpadding="6">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Role</th>
+          <th>Image</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${users.map(u => `
+          <tr>
+            <td>${u.name}</td>
+            <td>${u.email}</td>
+            <td>${u.role}</td>
+            <td>${u.profileImage ? `<img src="${u.profileImage}" alt="profile" width="40"/>` : ''}</td>
+            <td>
+              ${u.role !== 'admin' ? `
+                <form action="/api/users/${u._id}?_method=DELETE" method="post">
+                  <button type="submit">Delete</button>
+                </form>` : '—'}
+            </td>
+          </tr>
+        `).join('')}
+      </tbody>
+    </table>
+  `
+}) %>

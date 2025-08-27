@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title><%= title || 'Blog & User Management' %></title>
+  <!-- FIXED: removed /public -->
+  <link rel="stylesheet" href="/styles.css"/>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <a href="/blogs">Blogs</a>
+      <% if (!user) { %>
+        <a href="/register">Register</a>
+        <a href="/login">Login</a>
+      <% } else { %>
+        <a href="/dashboard">Dashboard</a>
+        <% if (user.role === 'admin') { %>
+          <a href="/users">Users</a>
+        <% } %>
+        <form action="/logout" method="get" style="display:inline;">
+          <button type="submit">Logout</button>
+        </form>
+      <% } %>
+    </nav>
+  </header>
+
+  <main class="container">
+    <% if (success && success.length) { %>
+      <div class="flash success"><%= success[0] %></div>
+    <% } %>
+    <% if (error && error.length) { %>
+      <div class="flash error"><%= error[0] %></div>
+    <% } %>
+
+    <!-- Render dynamic content -->
+    <%- body %>
+  </main>
+
+  <footer>
+    <small>&copy; <%= new Date().getFullYear() %> Blog System</small>
+  </footer>
+</body>
+</html>

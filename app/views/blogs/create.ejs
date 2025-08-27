@@ -1,0 +1,13 @@
+<% const title = "Create Blog"; %>
+<%- include('../layout', { 
+  title, 
+  body: `
+    <h1>Create Blog</h1>
+    <form action="/blogs" method="post" enctype="multipart/form-data">
+      <label>Title <input type="text" name="title" required></label><br/>
+      <label>Content <textarea name="content" rows="6" required></textarea></label><br/>
+      <label>Image <input type="file" name="image" accept="image/*"></label><br/>
+      <button type="submit">Create</button>
+    </form>
+  ` 
+}) %>

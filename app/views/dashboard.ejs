@@ -1,0 +1,24 @@
+<%- include('layout', { 
+  title: "Dashboard", 
+  body: `
+    <h1>Dashboard</h1>
+    <p>Welcome, <strong>${user ? user.name : "Guest"}</strong></p>
+    <a href="/blogs/create">Create Blog</a>
+
+    <h2>My Blogs</h2>
+    <ul>
+      ${(!myBlogs || myBlogs.length === 0) 
+        ? "<li>No blogs yet.</li>" 
+        : myBlogs.map(b => `
+          <li>
+            <a href="/blogs/${b._id}">${b.title}</a> — 
+            <small>${new Date(b.createdAt).toLocaleString()}</small>
+            <a href="/blogs/edit/${b._id}">Edit</a>
+            <form action="/blogs/${b._id}?_method=DELETE" method="post" style="display:inline;">
+              <button type="submit">Delete</button>
+            </form>
+          </li>
+        `).join('')}
+    </ul>
+  `
+}) %>

@@ -1,0 +1,19 @@
+<%
+  const title = "Blogs";
+  const body = `
+    <h1>Blogs</h1>
+    ${user ? '<p><a href="/blogs/create">+ New Blog</a></p>' : ''}
+    <ul>
+      ${
+        blogs.map(b => `
+          <li>
+            <a href="/blogs/${b._id}">${b.title}</a>
+            <small>by ${b.author?.name || 'Unknown'}</small>
+          </li>
+        `).join('')
+      }
+    </ul>
+  `;
+%>
+
+<%- include('../layout', { title, body }) %>
